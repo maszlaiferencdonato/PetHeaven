@@ -1,69 +1,20 @@
-tailwind.config = {
-    theme: {
-        extend: {
-            fontFamily: {
-                sans: ['Nunito', 'sans-serif'],
-                heading: ['Plus Jakarta Sans', 'sans-serif'],
-            },
-            colors: {
-                cream: {
-                    50: '#FDFBF7',
-                    100: '#F8F4EC',
-                    200: '#EFE7D8',
-                    300: '#E2D4BC',
-                },
-                sage: {
-                    50: '#F2F6F3',
-                    100: '#E1EBE4',
-                    500: '#5C836B',
-                    600: '#496B56',
-                    700: '#395443',
-                },
-                terracotta: {
-                    50: '#FDF5F2',
-                    100: '#FAE6DF',
-                    400: '#E88363',
-                    500: '#D96B48',
-                    600: '#C05635',
-                },
-                bark: {
-                    800: '#3D352E',
-                    900: '#2A241F',
-                }
-            }
-        }
-    }
-};
-
 const INITIAL_LIMIT = 4;
 let showAllAnimals = false;
+let currentModalPetName = "";
 
+// Kor formázása hónapokból
 function formatAgeText(months) {
-    if (months < 12) return `${months} hónapos`;
+    if (months < 12) {
+        return months + " hónapos";
+    }
+
     const years = Math.floor(months / 12);
     const remMonths = months % 12;
-    return remMonths === 0 ? `${years} éves` : `${years} év ${remMonths} hónapos`;
-}
 
-function getAgeGroup(months) {
-    if (months < 12) return "Kölyök";
-    if (months >= 84) return "Idős";
-    return "Felnőtt";
-}
-
-function getSpeciesIcon(species) {
-    switch (species) {
-        case "Kutya":
-            return "fa-dog";
-        case "Macska":
-            return "fa-cat";
-        case "Nyúl":
-            return "fa-rabbit";
-        case "Tengerimalac":
-        case "Hörcsög":
-            return "fa-otter";
-        default:
-            return "fa-paw";
+    if (remMonths === 0) {
+        return years + " éves";
+    } else {
+        return years + " év " + remMonths + " hónapos";
     }
 }
 
@@ -340,22 +291,27 @@ const rawAnimals = [
     }
 ];
 
-const animalsData = rawAnimals.map((pet, idx) => ({
-    id: idx + 1,
-    name: pet.name,
-    species: pet.species,
-    breed: pet.breed,
-    ageGroup: getAgeGroup(pet.months),
-    ageText: formatAgeText(pet.months),
-    size: pet.size,
-    gender: "Menhelyi védenc",
-    vaccinated: true,
-    neutered: "Állatorvosilag ellenőrizve",
-    image: pet.image,
-    shortDesc: pet.shortDesc,
-    traits: [pet.species, pet.size, formatAgeText(pet.months)],
-    story: `${pet.shortDesc} Jelenleg a PetHeaven menhely gondozásában várja a mindennapi gondoskodást és a figyelmet.`
-}));
+// Állatok adatainak kiegészítése id-val és kor szöveggel
+const animalsData = [];
+for (let i = 0; i < rawAnimals.length; i++) {
+    const pet = rawAnimals[i];
+    const ageText = formatAgeText(pet.months);
+
+    animalsData.push({
+        id: i + 1,
+        name: pet.name,
+        species: pet.species,
+        breed: pet.breed,
+        ageText: ageText,
+        size: pet.size,
+        gender: "Menhelyi védenc",
+        neutered: "Állatorvosilag ellenőrizve",
+        image: pet.image,
+        shortDesc: pet.shortDesc,
+        traits: [pet.species, pet.size, ageText],
+        story: pet.shortDesc + " Jelenleg a PetHeaven menhely gondozásában várja a mindennapi gondoskodást és a figyelmet."
+    });
+}
 
 function toggleMoreAnimals() {
     showAllAnimals = !showAllAnimals;
@@ -364,145 +320,261 @@ function toggleMoreAnimals() {
 
 function renderAnimals() {
     const grid = document.getElementById("animalsGrid");
-    if (!grid) return;
-
     const resultCount = document.getElementById("resultCount");
     const heroActive = document.getElementById("heroActiveAnimals");
+    const moreWrapper = document.getElementById("moreAnimalsWrapper");
 
-    if (resultCount) resultCount.textContent = animalsData.length;
-    if (heroActive) heroActive.textContent = animalsData.length;
+    resultCount.textContent = animalsData.length;
+    heroActive.textContent = animalsData.length;
     grid.innerHTML = "";
 
-    const visibleAnimals = showAllAnimals ? animalsData : animalsData.slice(0, INITIAL_LIMIT);
-
-    visibleAnimals.forEach(pet => {
-        const speciesIcon = getSpeciesIcon(pet.species);
-        const card = document.createElement("article");
-        card.className = "bg-white rounded-3xl overflow-hidden border border-cream-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group";
-
-        card.innerHTML = `
-            <div>
-                <div class="relative aspect-[4/3] overflow-hidden bg-cream-100 cursor-pointer" onclick="openDetailModal(${pet.id})">
-                    <img src="${pet.image}" alt="${pet.name}"
-                         onerror="this.src='https://placehold.co/600x450/EFE7D8/3D352E?text=${encodeURIComponent(pet.name)}'"
-                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-
-                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-bark-900 text-xs font-extrabold shadow-sm flex items-center gap-1.5">
-                        <i class="fa-solid ${speciesIcon} text-sage-600"></i>
-                        ${pet.species}
-                    </span>
-                </div>
-
-                <div class="p-5">
-                    <div class="flex items-baseline justify-between gap-2 mb-1">
-                        <h3 class="font-heading font-extrabold text-xl text-bark-900 group-hover:text-sage-600 transition-colors cursor-pointer" onclick="openDetailModal(${pet.id})">${pet.name}</h3>
-                        <span class="text-xs font-bold text-bark-800/60">${pet.size}</span>
-                    </div>
-                    <p class="text-xs font-semibold text-bark-800/70 mb-3">${pet.breed}</p>
-
-                    <div class="flex flex-wrap gap-1.5 mb-3.5">
-                        <span class="px-2.5 py-1 rounded-xl bg-sage-50 text-sage-700 text-xs font-bold border border-sage-100">
-                            <i class="fa-regular fa-clock mr-1"></i>${pet.ageText}
-                        </span>
-                        <span class="px-2.5 py-1 rounded-xl bg-cream-100 text-bark-800 text-xs font-bold">
-                            <i class="fa-solid fa-ruler-vertical mr-1 text-bark-800/50"></i>${pet.size}
-                        </span>
-                    </div>
-
-                    <p class="text-sm text-bark-800/80 line-clamp-2 leading-relaxed">
-                        ${pet.shortDesc}
-                    </p>
-                </div>
-            </div>
-
-            <div class="px-5 pb-5 pt-1">
-                <button type="button" onclick="openDetailModal(${pet.id})"
-                        class="w-full py-2.5 px-4 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-paw"></i>
-                    <span>Adatlap</span>
-                </button>
-            </div>
-        `;
-        grid.appendChild(card);
-    });
-
-    let toggleWrapper = document.getElementById("moreAnimalsWrapper");
-    if (!toggleWrapper && animalsData.length > INITIAL_LIMIT) {
-        toggleWrapper = document.createElement("div");
-        toggleWrapper.id = "moreAnimalsWrapper";
-        toggleWrapper.className = "mt-10 flex justify-center";
-        grid.parentNode.appendChild(toggleWrapper);
+    let limit = INITIAL_LIMIT;
+    if (showAllAnimals) {
+        limit = animalsData.length;
     }
 
-    if (toggleWrapper && animalsData.length > INITIAL_LIMIT) {
+    for (let i = 0; i < limit; i++) {
+        const pet = animalsData[i];
+
+        // 1. Maga a kártya doboz
+        const card = document.createElement("article");
+        card.className = "card";
+
+        // 2. Kép létrehozása
+        const img = document.createElement("img");
+        img.src = pet.image;
+        img.alt = pet.name;
+        img.addEventListener("click", function () {
+            openDetailModal(pet.id);
+        });
+        card.appendChild(img);
+
+        // 3. Szöveges rész doboza
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        // Felső sor: név + faj
+        const topRow = document.createElement("div");
+        topRow.className = "card-top";
+
+        const title = document.createElement("h3");
+        title.className = "card-title";
+        title.textContent = pet.name;
+        title.addEventListener("click", function () {
+            openDetailModal(pet.id);
+        });
+
+        const species = document.createElement("span");
+        species.className = "card-species";
+        species.textContent = pet.species;
+
+        topRow.appendChild(title);
+        topRow.appendChild(species);
+        body.appendChild(topRow);
+
+        // Fajta
+        const breed = document.createElement("p");
+        breed.className = "card-breed";
+        breed.textContent = pet.breed;
+        body.appendChild(breed);
+
+        // Címkék (kor + méret)
+        const tagsDiv = document.createElement("div");
+        tagsDiv.className = "card-tags";
+
+        const ageTag = document.createElement("span");
+        ageTag.className = "tag";
+        ageTag.textContent = pet.ageText;
+
+        const sizeTag = document.createElement("span");
+        sizeTag.className = "tag";
+        sizeTag.textContent = pet.size;
+
+        tagsDiv.appendChild(ageTag);
+        tagsDiv.appendChild(sizeTag);
+        body.appendChild(tagsDiv);
+
+        // Rövid leírás
+        const desc = document.createElement("p");
+        desc.className = "card-desc";
+        desc.textContent = pet.shortDesc;
+        body.appendChild(desc);
+
+        card.appendChild(body);
+
+        // 4. Alsó gomb rész
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-primary full-width";
+        btn.textContent = "Adatlap";
+        btn.addEventListener("click", function () {
+            openDetailModal(pet.id);
+        });
+
+        footer.appendChild(btn);
+        card.appendChild(footer);
+
+        // Végül a kész kártya bekerül a rácsba
+        grid.appendChild(card);
+    }
+
+    // "További állatok" gomb kezelése
+    moreWrapper.innerHTML = "";
+
+    if (animalsData.length > INITIAL_LIMIT) {
         const remainingCount = animalsData.length - INITIAL_LIMIT;
-        toggleWrapper.innerHTML = `
-            <button type="button" onclick="toggleMoreAnimals()"
-                    class="px-7 py-3.5 rounded-2xl bg-cream-100 hover:bg-cream-200 text-bark-900 font-bold text-sm border border-cream-300 shadow-sm transition-all flex items-center gap-2.5">
-                <i class="fa-solid ${showAllAnimals ? "fa-chevron-up" : "fa-chevron-down"} text-sage-600"></i>
-                <span>${showAllAnimals ? "Kevesebb állat mutatása" : `További állatok (${remainingCount})`}</span>
-            </button>
-        `;
+        let buttonText = "További állatok (" + remainingCount + ")";
+
+        if (showAllAnimals) {
+            buttonText = "Kevesebb állat mutatása";
+        }
+
+        const moreBtn = document.createElement("button");
+        moreBtn.type = "button";
+        moreBtn.className = "btn btn-secondary";
+        moreBtn.textContent = buttonText;
+        moreBtn.addEventListener("click", toggleMoreAnimals);
+
+        moreWrapper.appendChild(moreBtn);
+    }
+}
+
+// Örökbefogadási legördülő lista feltöltése az állatok nevével
+function fillPetSelect() {
+    const select = document.getElementById("adoptPetSelect");
+    select.innerHTML = "";
+
+    for (let i = 0; i < animalsData.length; i++) {
+        const pet = animalsData[i];
+        const option = document.createElement("option");
+        option.value = pet.name;
+        option.textContent = pet.name + " (" + pet.species + ")";
+        select.appendChild(option);
     }
 }
 
 function openDetailModal(petId) {
-    const pet = animalsData.find(p => p.id === petId);
-    if (!pet) return;
+    let foundPet = null;
 
+    for (let i = 0; i < animalsData.length; i++) {
+        if (animalsData[i].id === petId) {
+            foundPet = animalsData[i];
+            break;
+        }
+    }
+
+    if (foundPet === null) {
+        return;
+    }
+
+    currentModalPetName = foundPet.name;
     const modal = document.getElementById("detailModal");
-    if (!modal) return;
 
-    const modalImg = document.getElementById("modalPetImage");
-    modalImg.onerror = () => {
-        modalImg.src = `https://placehold.co/600x450/EFE7D8/3D352E?text=${encodeURIComponent(pet.name)}`;
-    };
-    modalImg.src = pet.image;
-    modalImg.alt = pet.name;
-
-    document.getElementById("modalPetSpeciesBadge").textContent = pet.species;
-    document.getElementById("modalPetGender").textContent = pet.gender;
-    document.getElementById("modalPetName").textContent = pet.name;
-    document.getElementById("modalPetBreed").textContent = pet.breed;
-    document.getElementById("modalPetAgeSize").textContent = `${pet.ageText} • ${pet.size}`;
-    document.getElementById("modalPetNeutered").textContent = pet.neutered;
-
-    const storyEl = document.getElementById("modalPetStory");
-    if (storyEl) storyEl.textContent = pet.story;
+    document.getElementById("modalPetImage").src = foundPet.image;
+    document.getElementById("modalPetImage").alt = foundPet.name;
+    document.getElementById("modalPetSpeciesBadge").textContent = foundPet.species;
+    document.getElementById("modalPetGender").textContent = foundPet.gender;
+    document.getElementById("modalPetName").textContent = foundPet.name;
+    document.getElementById("modalPetBreed").textContent = foundPet.breed;
+    document.getElementById("modalPetAgeSize").textContent = foundPet.ageText + " • " + foundPet.size;
+    document.getElementById("modalPetNeutered").textContent = foundPet.neutered;
+    document.getElementById("modalPetStory").textContent = foundPet.story;
 
     const traitsContainer = document.getElementById("modalPetTraits");
-    if (traitsContainer) {
-        traitsContainer.innerHTML = pet.traits.map(trait =>
-            `<span class="px-3 py-1 rounded-xl bg-sage-50 text-sage-700 text-xs font-bold border border-sage-100">${trait}</span>`
-        ).join("");
+    traitsContainer.innerHTML = "";
+
+    for (let i = 0; i < foundPet.traits.length; i++) {
+        const span = document.createElement("span");
+        span.className = "trait-badge";
+        span.textContent = foundPet.traits[i];
+        traitsContainer.appendChild(span);
     }
 
     modal.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
 }
 
-function closeModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) modal.classList.add("hidden");
-    document.body.style.overflow = "";
+function closeModal() {
+    const modal = document.getElementById("detailModal");
+    modal.classList.add("hidden");
 }
 
-window.addEventListener("DOMContentLoaded", () => {
+window.addEventListener("DOMContentLoaded", function () {
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
     const mobileMenu = document.getElementById("mobileMenu");
-    if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const closeModalBottomBtn = document.getElementById("closeModalBottomBtn");
+    const modalAdoptBtn = document.getElementById("modalAdoptBtn");
+    const modal = document.getElementById("detailModal");
+
+    // Mobil menü nyitása/zárása
+    mobileMenuBtn.addEventListener("click", function () {
+        mobileMenu.classList.toggle("hidden");
+    });
+
+    // Modális ablak bezárása
+    closeModalBtn.addEventListener("click", closeModal);
+    closeModalBottomBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    // Modális ablakból átugrás az örökbefogadási űrlaphoz
+    modalAdoptBtn.addEventListener("click", function () {
+        const select = document.getElementById("adoptPetSelect");
+        select.value = currentModalPetName;
+        closeModal();
+        document.getElementById("orokbefogadas").scrollIntoView();
+    });
+
+    // Örökbefogadási űrlap elküldése
+    const adoptionForm = document.getElementById("adoptionForm");
+    const adoptionFeedback = document.getElementById("adoptionFeedback");
+
+    adoptionForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const userName = document.getElementById("adoptName").value;
+        const petName = document.getElementById("adoptPetSelect").value;
+
+        adoptionFeedback.textContent = "Köszönjük, " + userName + "! Rögzítettük az érdeklődésedet " + petName + " örökbefogadására.";
+        adoptionFeedback.classList.remove("hidden");
+        adoptionForm.reset();
+    });
+
+    // Támogatási összeg gombok kezelése
+    const amountButtons = document.querySelectorAll(".amount-btn");
+    const donationInput = document.getElementById("donationAmount");
+
+    for (let i = 0; i < amountButtons.length; i++) {
+        amountButtons[i].addEventListener("click", function () {
+            for (let j = 0; j < amountButtons.length; j++) {
+                amountButtons[j].classList.remove("active");
+            }
+            this.classList.add("active");
+            donationInput.value = this.getAttribute("data-amount");
         });
     }
 
-    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
-        backdrop.addEventListener("click", (e) => {
-            if (e.target === backdrop) {
-                closeModal(backdrop.id);
-            }
-        });
+    // Támogatás küldése gomb
+    const donateBtn = document.getElementById("donateBtn");
+    const donationFeedback = document.getElementById("donationFeedback");
+
+    donateBtn.addEventListener("click", function () {
+        const amount = donationInput.value;
+        if (amount === "" || amount <= 0) {
+            donationFeedback.textContent = "Kérjük, adj meg érvényes összeget!";
+        } else {
+            donationFeedback.textContent = "Köszönjük a " + amount + " Ft-os támogatást védenceink nevében!";
+        }
+        donationFeedback.classList.remove("hidden");
     });
 
     renderAnimals();
+    fillPetSelect();
 });
