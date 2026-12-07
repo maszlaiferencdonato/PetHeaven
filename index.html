@@ -1,274 +1,623 @@
+
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="hu" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>PetHeaven</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@21.0.0"></script>
     <script src="script.js" defer></script>
 </head>
-<body>
 
-    <header class="header">
-        <div class="container header-flex">
-            <a href="#" class="logo">PetHeaven</a>
+<body class="antialiased selection:bg-terracotta-100 selection:text-terracotta-600">
 
-            <nav class="nav-desktop">
-                <a href="#rolunk">Rólunk</a>
-                <a href="#allataink">Állataink</a>
-                <a href="#orokbefogadas">Örökbefogadás</a>
-                <a href="#tamogatas">Támogatás</a>
-                <a href="#kapcsolat">Kapcsolat</a>
-            </nav>
+    <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200/80">
 
-            <button id="mobileMenuBtn" type="button" class="menu-btn">Menü</button>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex justify-between items-center h-20">
+
+                <a href="#" class="flex items-center gap-3 group">
+
+                    <div class="w-11 h-11 rounded-2xl bg-sage-500 text-white flex items-center justify-center shadow-sm group-hover:bg-sage-600 transition-colors">
+                        <i class="fa-solid fa-paw text-xl"></i>
+                    </div>
+
+                    <div>
+                        <span class="font-heading font-extrabold text-xl tracking-tight text-bark-900 block leading-none">
+                            Pet
+                        </span>
+
+                        <span class="text-xs font-bold uppercase tracking-widest text-sage-600">
+                            Heaven
+                        </span>
+                    </div>
+
+                </a>
+
+                <nav class="hidden md:flex items-center gap-8">
+
+                    <a href="#rolunk" class="font-semibold text-bark-800 hover:text-terracotta-500 transition-colors">
+                        Rólunk
+                    </a>
+
+                    <a href="#allataink" class="font-semibold text-bark-800 hover:text-terracotta-500 transition-colors">
+                        Állataink
+                    </a>
+
+                    <a href="#kapcsolat" class="font-semibold text-bark-800 hover:text-terracotta-500 transition-colors">
+                        Kapcsolat
+                    </a>
+
+                </nav>
+
+                <div class="flex items-center gap-3">
+
+                    <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-xl bg-cream-100 text-bark-800 hover:bg-cream-200 transition-colors" aria-label="Menü megnyitása">
+
+                        <i class="fa-solid fa-bars text-lg"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <nav id="mobileMenu" class="nav-mobile hidden">
-            <a href="#rolunk">Rólunk</a>
-            <a href="#allataink">Állataink</a>
-            <a href="#orokbefogadas">Örökbefogadás</a>
-            <a href="#tamogatas">Támogatás</a>
-            <a href="#kapcsolat">Kapcsolat</a>
-        </nav>
+        <div id="mobileMenu" class="hidden md:hidden bg-cream-50 border-b border-cream-200 px-4 pt-2 pb-5 space-y-2">
+
+            <a href="#rolunk" class="block px-4 py-2.5 rounded-xl font-semibold text-bark-800 hover:bg-cream-100">
+                Rólunk
+            </a>
+
+            <a href="#allataink" class="block px-4 py-2.5 rounded-xl font-semibold text-bark-800 hover:bg-cream-100">
+                Állataink
+            </a>
+
+            <a href="#kapcsolat" class="block px-4 py-2.5 rounded-xl font-semibold text-bark-800 hover:bg-cream-100">
+                Kapcsolat
+            </a>
+
+        </div>
+
     </header>
 
-    <section id="rolunk" class="hero">
-        <div class="container hero-grid">
+    <section class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24 bg-gradient-to-b from-cream-100/70 to-cream-50">
+
+        <div class="absolute top-12 left-10 w-64 h-64 bg-sage-100/60 rounded-full blur-3xl -z-10"></div>
+
+        <div class="absolute bottom-10 right-10 w-72 h-72 bg-terracotta-100/60 rounded-full blur-3xl -z-10"></div>
+
+        <div id="rolunk" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-100 text-sage-700 font-bold text-sm">
+
+                        <i class="fa-solid fa-seedling"></i>
+
+                        <span>Helyi Állatvédő Központ</span>
+
+                    </div>
+
+                    <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-bark-900 leading-[1.15]">
+
+                        Minden tappancs megérdemel egy
+
+                        <span class="text-terracotta-500">
+                            szerető otthont.
+                        </span>
+
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-bark-800/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+
+                        Ismerd meg menhelyünk védenceit!
+                        Nézd meg kutyusaink és cicáink adatlapját és történetét.
+
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+
+                        <a href="#allataink" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-bold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5">
+
+                            <i class="fa-solid fa-paw"></i>
+
+                            <span>Védenceink megtekintése</span>
+
+                        </a>
+
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-6 border-t border-cream-200/80 max-w-md mx-auto lg:mx-0">
+
+                        <div>
+
+                            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-sage-600">
+                                428+
+                            </div>
+
+                            <div class="text-xs sm:text-sm font-semibold text-bark-800/70">
+                                Gazdira talált állat
+                            </div>
+
+                        </div>
+
+                        <div>
+
+                            <div id="heroActiveAnimals" class="font-heading font-extrabold text-2xl sm:text-3xl text-terracotta-500">
+                                0
+                            </div>
+
+                            <div class="text-xs sm:text-sm font-semibold text-bark-800/70">
+                                Jelenleg a menhelyen
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="lg:col-span-5 relative">
+
+                    <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4]">
+
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80"
+                             alt="Boldog kutyák a menhelyen"
+                             class="w-full h-full object-cover">
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-bark-900/40 via-transparent to-transparent"></div>
+
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-md flex items-center gap-3.5">
+
+                            <div class="w-12 h-12 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0">
+
+                                <i class="fa-solid fa-shield-dog text-xl"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p class="font-bold text-bark-900 text-sm">
+                                    Gondoskodunk védenceinkről
+                                </p>
+
+                                <p class="text-xs text-bark-800/70">
+                                    Állatorvosi ellátással gondozzuk őket.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="allataink" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+
             <div>
-                <p class="badge">Helyi Állatvédő Központ</p>
-                <h1>Minden tappancs megérdemel egy <span>szerető otthont.</span></h1>
-                <p class="hero-text">
-                    Ismerd meg menhelyünk védenceit! Nézd meg kutyusaink és cicáink adatlapját, az örökbefogadás menetét, vagy támogasd munkánkat.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#allataink" class="btn btn-primary">Védenceink megtekintése</a>
-                    <a href="#tamogatas" class="btn btn-secondary">Támogatás</a>
-                </div>
 
-                <div class="stats">
-                    <div class="stat-box">
-                        <strong class="stat-number">428+</strong>
-                        <span>Gazdira talált állat</span>
-                    </div>
-                    <div class="stat-box">
-                        <strong id="heroActiveAnimals" class="stat-number">30</strong>
-                        <span>Jelenleg a menhelyen</span>
-                    </div>
-                </div>
+                <span class="text-sage-600 font-bold text-sm uppercase tracking-wider">
+                    Védenceink
+                </span>
+
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-bark-900 mt-1">
+                    Állataink
+                </h2>
+
             </div>
 
-            <div class="hero-image-box">
-                <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Boldog kutyák a menhelyen">
-                <div class="hero-note">
-                    <strong>Minden védencünk oltva és chipezve</strong>
-                    <p>Teljes körű állatorvosi ellátással gondozzuk őket.</p>
-                </div>
-            </div>
+            <p class="text-sm font-semibold text-bark-800/70">
+
+                Összesen:
+
+                <span id="resultCount" class="font-extrabold text-bark-900">
+                    0
+                </span>
+
+                állat
+
+            </p>
+
         </div>
+
+        <details class="admin-panel">
+
+            <summary>
+                <i class="fa-solid fa-user-gear"></i>
+                Állatok kezelése – Admin
+            </summary>
+
+            <p id="dbStatus">
+                Kapcsolódás az adatbázishoz...
+            </p>
+
+            <form id="loginForm">
+
+                <label for="email">E-mail-cím</label>
+
+                <input id="email"
+                       name="email"
+                       type="email"
+                       placeholder="E-mail-cím"
+                       required>
+
+                <label for="password">Jelszó</label>
+
+                <input id="password"
+                       name="password"
+                       type="password"
+                       placeholder="Jelszó"
+                       required>
+
+                <button type="submit">
+                    Bejelentkezés
+                </button>
+
+            </form>
+
+            <button id="logoutBtn"
+                    type="button"
+                    onclick="logout()"
+                    hidden>
+
+                Kijelentkezés
+
+            </button>
+
+            <form id="adminForm" hidden>
+
+                <h3 class="font-heading font-extrabold text-xl text-bark-900">
+                    Állat adatainak kezelése
+                </h3>
+
+                <label for="animalName">Név</label>
+
+                <input id="animalName"
+                       name="name"
+                       type="text"
+                       required>
+
+                <label for="species">Állatfaj</label>
+
+                <select id="species" name="species" required>
+
+                    <option value="Kutya">Kutya</option>
+                    <option value="Macska">Macska</option>
+                    <option value="Nyúl">Nyúl</option>
+                    <option value="Tengerimalac">Tengerimalac</option>
+                    <option value="Hörcsög">Hörcsög</option>
+
+                </select>
+
+                <label for="breed">Fajta</label>
+
+                <input id="breed"
+                       name="breed"
+                       type="text"
+                       required>
+
+                <label for="age">Életkor hónapokban</label>
+
+                <input id="age"
+                       name="age_months"
+                       type="number"
+                       min="0"
+                       required>
+
+                <label for="size">Méret</label>
+
+                <select id="size" name="size" required>
+
+                    <option value="Kicsi">Kicsi</option>
+                    <option value="Közepes">Közepes</option>
+                    <option value="Nagy">Nagy</option>
+
+                </select>
+
+                <label for="gender">Nem</label>
+
+                <select id="gender" name="gender" required>
+
+                    <option value="Hím">Hím</option>
+                    <option value="Nőstény">Nőstény</option>
+
+                </select>
+
+                <label for="description">Leírás</label>
+
+                <textarea id="description"
+                          name="description"
+                          placeholder="Az állat története"></textarea>
+
+                <label for="imgUrl">Kép URL</label>
+
+                <input id="imgUrl"
+                       name="img_url"
+                       type="url"
+                       placeholder="https://...">
+
+                <label for="goal">Havi támogatási cél (Ft)</label>
+
+                <input id="goal"
+                       name="montly_goal_huf"
+                       type="number"
+                       min="0">
+
+                <button id="saveBtn" type="submit">
+                    Állat hozzáadása
+                </button>
+
+                <button type="button"
+                        class="cancel-button"
+                        onclick="resetEditor()">
+
+                    Mégse
+
+                </button>
+
+            </form>
+
+        </details>
+
+        <div id="animalsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7"></div>
+
     </section>
 
-    <section id="allataink" class="section">
-        <div class="container">
-            <div class="section-header">
+    <footer id="kapcsolat" class="bg-bark-900 text-cream-100 pt-14 pb-10">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pb-10 border-b border-white/10">
+
                 <div>
-                    <p class="small-label">Védenceink</p>
-                    <h2>Állataink</h2>
+
+                    <div class="flex items-center gap-3 mb-4">
+
+                        <div class="w-10 h-10 rounded-xl bg-sage-500 text-white flex items-center justify-center">
+
+                            <i class="fa-solid fa-paw"></i>
+
+                        </div>
+
+                        <span class="font-heading font-extrabold text-xl text-white">
+                            PetHeaven
+                        </span>
+
+                    </div>
+
+                    <p class="text-cream-200/75 text-sm leading-relaxed">
+
+                        Helyi állatmentő alapítványunk 2016 óta dolgozik azon,
+                        hogy minden gazdátlan kutya és macska biztonságos,
+                        szerető otthonra találjon.
+
+                    </p>
+
                 </div>
-                <p class="count-text">Összesen: <strong id="resultCount">30</strong> állat</p>
-            </div>
 
-            <div id="animalsGrid" class="animals-grid"></div>
-            <div id="moreAnimalsWrapper" class="more-wrapper"></div>
-        </div>
-    </section>
-
-    <!-- ÖRÖKBEFOGADÁS SZEKCIÓ -->
-    <section id="orokbefogadas" class="section section-alt">
-        <div class="container">
-            <div class="section-header">
                 <div>
-                    <p class="small-label">Új családtag</p>
-                    <h2>Örökbefogadás menete</h2>
-                </div>
-            </div>
 
-            <div class="steps-grid">
-                <div class="info-card">
-                    <span class="step-number">1. lépés</span>
-                    <h3>Ismerkedés</h3>
-                    <p>Válaszd ki a szimpatikus kisállatot a listából, majd látogass el hozzánk nyitvatartási időben személyes találkozóra.</p>
-                </div>
+                    <h4 class="font-heading font-bold text-white mb-4">
+                        Elérhetőségeink
+                    </h4>
 
-                <div class="info-card">
-                    <span class="step-number">2. lépés</span>
-                    <h3>Beszélgetés</h3>
-                    <p>Gondozóink segítenek felmérni, hogy az adott állat igényei illenek-e az életmódodhoz és az otthonodhoz.</p>
-                </div>
+                    <ul class="space-y-2.5 text-sm text-cream-200/80">
 
-                <div class="info-card">
-                    <span class="step-number">3. lépés</span>
-                    <h3>Szerződéskötés</h3>
-                    <p>Örökbefogadási szerződéssel, oltási könyvvel és mikrochippel együtt hazaviheted új kedvencedet.</p>
-                </div>
-            </div>
+                        <li class="flex items-center gap-2.5">
 
-            <div class="form-box">
-                <h3>Örökbefogadási érdeklődés</h3>
-                <p class="form-subtitle">Töltsd ki az űrlapot, és munkatársunk hamarosan felveszi veled a kapcsolatot!</p>
+                            <i class="fa-solid fa-location-dot text-terracotta-400"></i>
 
-                <form id="adoptionForm" class="simple-form">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="adoptName">Neved</label>
-                            <input type="text" id="adoptName" required placeholder="Pl. Kiss Anna">
-                        </div>
+                            4032 Debrecen, Erdőalja út 14.
 
-                        <div class="form-group">
-                            <label for="adoptPhone">Telefonszámod</label>
-                            <input type="tel" id="adoptPhone" required placeholder="+36 30 123 4567">
-                        </div>
-                    </div>
+                        </li>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="adoptPetSelect">Kiválasztott állat</label>
-                            <select id="adoptPetSelect"></select>
-                        </div>
+                        <li class="flex items-center gap-2.5">
 
-                        <div class="form-group">
-                            <label for="adoptHousing">Lakhatási körülmények</label>
-                            <select id="adoptHousing">
-                                <option value="Lakás">Lakás</option>
-                                <option value="Kertes ház">Kertes ház</option>
-                            </select>
-                        </div>
-                    </div>
+                            <i class="fa-solid fa-phone text-terracotta-400"></i>
 
-                    <div class="form-group">
-                        <label for="adoptMessage">Rövid üzenet (opcionális)</label>
-                        <textarea id="adoptMessage" rows="3" placeholder="Írd le röviden, mikor tudnál ellátogatni hozzánk..."></textarea>
-                    </div>
+                            +36 30 555 0192
 
-                    <button type="submit" class="btn btn-primary">Jelentkezés elküldése</button>
-                    <p id="adoptionFeedback" class="feedback-msg hidden"></p>
-                </form>
-            </div>
-        </div>
-    </section>
+                        </li>
 
-    <!-- TÁMOGATÁS SZEKCIÓ -->
-    <section id="tamogatas" class="section">
-        <div class="container">
-            <div class="section-header">
-                <div>
-                    <p class="small-label">Segíts Te is</p>
-                    <h2>Támogatás</h2>
-                </div>
-            </div>
+                        <li class="flex items-center gap-2.5">
 
-            <div class="support-grid">
-                <div class="info-card">
-                    <h3>Adó 1% felajánlása</h3>
-                    <p>Rendelkezz személyi jövedelemadód 1%-áról egyesületünk javára, ezzel egész évben segíted a mentett állatok ellátását.</p>
-                    <div class="highlight-box">
-                        <p><strong>Kedvezményezett:</strong> PetHeaven Állatvédő Egyesület</p>
-                        <p><strong>Adószám:</strong> 18945612-1-09</p>
-                    </div>
-                </div>
+                            <i class="fa-solid fa-envelope text-terracotta-400"></i>
 
-                <div class="info-card">
-                    <h3>Tárgyi adományok</h3>
-                    <p>Menhelyünkön mindig nagy szükség van a mindennapi gondozáshoz használt felszerelésekre:</p>
-                    <ul class="simple-list">
-                        <li>Száraz és nedves kutya- és macskaeledel</li>
-                        <li>Takarók, törölközők, fekhelyek</li>
-                        <li>Pórázok, nyakörvek, játékok</li>
-                        <li>Tisztítószerek és fertőtlenítők</li>
+                            info@PetHeaven.hu
+
+                        </li>
+
+                        <li class="flex items-center gap-2.5">
+
+                            <i class="fa-solid fa-clock text-terracotta-400"></i>
+
+                            Látogatás: K–V 10:00 – 16:00
+
+                        </li>
+
                     </ul>
+
                 </div>
 
-                <div class="info-card">
-                    <h3>Pénzbeli támogatás</h3>
-                    <p>Válassz egy összeget, amellyel hozzájárulsz az állatorvosi kezelésekhez és az élelemhez:</p>
-
-                    <div class="amount-buttons">
-                        <button type="button" class="amount-btn" data-amount="2000">2 000 Ft</button>
-                        <button type="button" class="amount-btn active" data-amount="5000">5 000 Ft</button>
-                        <button type="button" class="amount-btn" data-amount="10000">10 000 Ft</button>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="donationAmount">Választott összeg (Ft)</label>
-                        <input type="number" id="donationAmount" value="5000" min="500">
-                    </div>
-
-                    <button type="button" id="donateBtn" class="btn btn-primary full-width">Támogatás küldése</button>
-                    <p id="donationFeedback" class="feedback-msg hidden"></p>
-                </div>
             </div>
+
+            <div class="pt-6 text-center text-xs text-cream-200/50">
+
+                &copy; 2026 PetHeaven Állatvédő Egyesület.
+                Minden jog fenntartva.
+
+            </div>
+
         </div>
-    </section>
 
-    <footer id="kapcsolat" class="footer">
-        <div class="container footer-grid">
-            <div>
-                <h3>PetHeaven</h3>
-                <p>
-                    Helyi állatmentő alapítványunk 2016 óta dolgozik azon, hogy minden gazdátlan kutya és macska biztonságos, szerető otthonra találjon.
-                </p>
-            </div>
-
-            <div>
-                <h3>Elérhetőségeink</h3>
-                <ul class="contact-list">
-                    <li>4032 Debrecen, Erdőalja út 14.</li>
-                    <li>+36 30 555 0192</li>
-                    <li>info@PetHeaven.hu</li>
-                    <li>Látogatás: K–V 10:00 – 16:00</li>
-                </ul>
-            </div>
-        </div>
-        <p class="copyright">&copy; 2026 PetHeaven Állatvédő Egyesület. Minden jog fenntartva.</p>
     </footer>
 
-    <div id="detailModal" class="modal hidden">
-        <div class="modal-box">
-            <button type="button" id="closeModalBtn" class="modal-close">&times;</button>
+    <div id="detailModal" class="fixed inset-0 z-50 hidden modal-backdrop overflow-y-auto p-4 sm:p-6 flex items-center justify-center">
 
-            <div class="modal-grid">
-                <div class="modal-left">
-                    <img id="modalPetImage" src="" alt="" class="modal-img">
-                    <p id="modalPetSpeciesBadge" class="modal-species"></p>
-                    <h3 id="modalPetName"></h3>
-                    <p id="modalPetBreed" class="modal-breed"></p>
+        <div class="bg-cream-50 rounded-3xl max-w-4xl w-full shadow-2xl border border-cream-200 overflow-hidden animate-modal my-auto relative">
 
-                    <div class="info-list">
-                        <p><strong>Kor / Méret:</strong> <span id="modalPetAgeSize"></span></p>
-                        <p><strong>Státusz:</strong> <span id="modalPetGender"></span></p>
-                        <p><strong>Oltások:</strong> Rendben</p>
-                        <p><strong>Ivartalanítva:</strong> <span id="modalPetNeutered"></span></p>
-                        <p><strong>Mikrochip:</strong> Van</p>
-                    </div>
-                </div>
+            <button type="button"
+                    onclick="closeModal('detailModal')"
+                    class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-bark-900 shadow-md flex items-center justify-center transition-transform hover:scale-105"
+                    aria-label="Bezárás">
 
-                <div class="modal-right">
+                <i class="fa-solid fa-xmark text-lg"></i>
+
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 max-h-[90vh] overflow-y-auto">
+
+                <div class="lg:col-span-5 bg-cream-100/80 p-5 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-cream-200">
+
                     <div>
-                        <h4>Története</h4>
-                        <p id="modalPetStory"></p>
 
-                        <h4>Tulajdonságai</h4>
-                        <div id="modalPetTraits" class="traits"></div>
+                        <div class="rounded-2xl overflow-hidden aspect-[4/3] shadow-sm mb-5 bg-cream-200">
+
+                            <img id="modalPetImage"
+                                 src=""
+                                 alt=""
+                                 class="w-full h-full object-cover">
+
+                        </div>
+
+                        <div class="flex items-center justify-between mb-2">
+
+                            <span id="modalPetSpeciesBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-sage-100 text-sage-700"></span>
+
+                            <span id="modalPetGender" class="text-xs font-bold text-bark-800/70"></span>
+
+                        </div>
+
+                        <h3 id="modalPetName" class="font-heading font-extrabold text-3xl text-bark-900"></h3>
+
+                        <p id="modalPetBreed" class="text-sm font-semibold text-bark-800/75 mb-4"></p>
+
+                        <div class="bg-white rounded-2xl p-4 border border-cream-200 space-y-2.5 text-sm">
+
+                            <div class="flex items-center justify-between">
+
+                                <span class="text-bark-800/70 font-medium">
+                                    Kor / Méret:
+                                </span>
+
+                                <span id="modalPetAgeSize" class="font-bold text-bark-900"></span>
+
+                            </div>
+
+                            <div class="flex items-center justify-between">
+
+                                <span class="text-bark-800/70 font-medium">
+                                    Oltások:
+                                </span>
+
+                                <span id="modalPetVaccinated" class="font-bold text-bark-900">
+                                    Nincs adat
+                                </span>
+
+                            </div>
+
+                            <div class="flex items-center justify-between">
+
+                                <span class="text-bark-800/70 font-medium">
+                                    Ivartalanítva:
+                                </span>
+
+                                <span id="modalPetNeutered" class="font-bold text-bark-900"></span>
+
+                            </div>
+
+                            <div class="flex items-center justify-between">
+
+                                <span class="text-bark-800/70 font-medium">
+                                    Mikrochip:
+                                </span>
+
+                                <span class="font-bold text-bark-900">
+                                    Nincs adat
+                                </span>
+
+                            </div>
+
+                        </div>
+
                     </div>
 
-                    <div class="modal-actions">
-                        <button type="button" id="modalAdoptBtn" class="btn btn-primary full-width">Örökbe fogadnám</button>
-                        <button type="button" id="closeModalBottomBtn" class="btn btn-secondary full-width">Bezárás</button>
-                    </div>
                 </div>
+
+                <div class="lg:col-span-7 p-6 sm:p-7 space-y-6 flex flex-col justify-between">
+
+                    <div class="space-y-6">
+
+                        <div>
+
+                            <h4 class="font-heading font-bold text-lg text-bark-900 mb-2">
+                                Története
+                            </h4>
+
+                            <p id="modalPetStory" class="text-sm text-bark-800/80 leading-relaxed"></p>
+
+                        </div>
+
+                        <div>
+
+                            <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bark-800/70 mb-2.5">
+                                Tulajdonságai
+                            </h4>
+
+                            <div id="modalPetTraits" class="flex flex-wrap gap-2"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="pt-4 border-t border-cream-200">
+
+                        <button type="button"
+                                onclick="closeModal('detailModal')"
+                                class="w-full py-3 px-5 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white font-bold text-sm transition-colors">
+
+                            Bezárás
+
+                        </button>
+
+                    </div>
+
+                </div>
+
             </div>
+
         </div>
+
     </div>
 
 </body>
+
 </html>
