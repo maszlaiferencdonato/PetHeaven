@@ -2,7 +2,7 @@ const INITIAL_LIMIT = 4;
 let showAllAnimals = false;
 let currentModalPetName = "";
 
-// Kor formázása hónapokból
+
 function formatAgeText(months) {
     if (months < 12) {
         return months + " hónapos";
@@ -336,11 +336,11 @@ function renderAnimals() {
     for (let i = 0; i < limit; i++) {
         const pet = animalsData[i];
 
-        // 1. Maga a kártya doboz
+        //kártya doboz
         const card = document.createElement("article");
         card.className = "card";
 
-        // 2. Kép létrehozása
+        //kép 
         const img = document.createElement("img");
         img.src = pet.image;
         img.alt = pet.name;
@@ -349,11 +349,11 @@ function renderAnimals() {
         });
         card.appendChild(img);
 
-        // 3. Szöveges rész doboza
+        //szöveges
         const body = document.createElement("div");
         body.className = "card-body";
 
-        // Felső sor: név + faj
+        //név + faj
         const topRow = document.createElement("div");
         topRow.className = "card-top";
 
@@ -372,13 +372,12 @@ function renderAnimals() {
         topRow.appendChild(species);
         body.appendChild(topRow);
 
-        // Fajta
         const breed = document.createElement("p");
         breed.className = "card-breed";
         breed.textContent = pet.breed;
         body.appendChild(breed);
 
-        // Címkék (kor + méret)
+        //kor + méret
         const tagsDiv = document.createElement("div");
         tagsDiv.className = "card-tags";
 
@@ -394,7 +393,6 @@ function renderAnimals() {
         tagsDiv.appendChild(sizeTag);
         body.appendChild(tagsDiv);
 
-        // Rövid leírás
         const desc = document.createElement("p");
         desc.className = "card-desc";
         desc.textContent = pet.shortDesc;
@@ -402,7 +400,6 @@ function renderAnimals() {
 
         card.appendChild(body);
 
-        // 4. Alsó gomb rész
         const footer = document.createElement("div");
         footer.className = "card-footer";
 
@@ -416,12 +413,10 @@ function renderAnimals() {
 
         footer.appendChild(btn);
         card.appendChild(footer);
-
-        // Végül a kész kártya bekerül a rácsba
         grid.appendChild(card);
     }
 
-    // "További állatok" gomb kezelése
+
     moreWrapper.innerHTML = "";
 
     if (animalsData.length > INITIAL_LIMIT) {
@@ -442,7 +437,7 @@ function renderAnimals() {
     }
 }
 
-// Örökbefogadási legördülő lista feltöltése az állatok nevével
+
 function fillPetSelect() {
     const select = document.getElementById("adoptPetSelect");
     select.innerHTML = "";
@@ -514,7 +509,7 @@ window.addEventListener("DOMContentLoaded", function () {
         mobileMenu.classList.toggle("hidden");
     });
 
-    // Modális ablak bezárása
+   
     closeModalBtn.addEventListener("click", closeModal);
     closeModalBottomBtn.addEventListener("click", closeModal);
 
@@ -524,7 +519,7 @@ window.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Modális ablakból átugrás az örökbefogadási űrlaphoz
+
     modalAdoptBtn.addEventListener("click", function () {
         const select = document.getElementById("adoptPetSelect");
         select.value = currentModalPetName;
@@ -532,7 +527,6 @@ window.addEventListener("DOMContentLoaded", function () {
         document.getElementById("orokbefogadas").scrollIntoView();
     });
 
-    // Örökbefogadási űrlap elküldése
     const adoptionForm = document.getElementById("adoptionForm");
     const adoptionFeedback = document.getElementById("adoptionFeedback");
 
@@ -547,7 +541,7 @@ window.addEventListener("DOMContentLoaded", function () {
         adoptionForm.reset();
     });
 
-    // Támogatási összeg gombok kezelése
+
     const amountButtons = document.querySelectorAll(".amount-btn");
     const donationInput = document.getElementById("donationAmount");
 
@@ -561,7 +555,7 @@ window.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Támogatás küldése gomb
+
     const donateBtn = document.getElementById("donateBtn");
     const donationFeedback = document.getElementById("donationFeedback");
 
