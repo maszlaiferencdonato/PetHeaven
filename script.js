@@ -169,6 +169,7 @@ async function loadAnimals() {
         });
 
         animalsData = result.rows;
+        fillPetSelect();
 
         renderAnimals();
 
@@ -378,6 +379,12 @@ function openDetailModal(id) {
     }
 
     const image = document.getElementById("modalPetImage");
+
+    document.getElementById("modalAdoptBtn").onclick = function () {
+        document.getElementById("adoptPetSelect").value = pet.$id;
+        closeModal("detailModal");
+        document.getElementById("orokbefogadas").scrollIntoView();
+    };
 
     image.src = getImage(pet);
     image.alt = pet.name;
@@ -659,4 +666,49 @@ checkSession();
 
 loadAnimals();
 
-setInterval(loadAnimals, 15000);
+
+function fillPetSelect() {
+    const select = document.getElementById("adoptPetSelect");
+    const previous = select.value;
+    select.innerHTML = "";
+    for (let pet of animalsData) {
+        const option = document.createElement("option");
+        option.value = pet.$id;
+        option.textContent = pet.name + " (" + pet.species + ")";
+        select.appendChild(option);
+    }
+    if (findAnimal(previous)) select.value = previous;
+}
+
+document.getElementById("adoptionForm").onsubmit = function (event) {
+    event.preventDefault();
+    const pet = findAnimal(document.getElementById("adoptPetSelect").value);
+    const feedback = document.getElementById("adoptionFeedback");
+    feedback.textContent = pet ? "Sikeres próba: " + pet.name + ". Az érdeklődés nem került elküldésre." : "Válassz állatot!";
+    feedback.classList.remove("hidden");
+};
+
+const amountButtons = document.querySelectorAll(".amount-btn");
+const donationInput = document.getElementById("donationAmount");
+for (let button of amountButtons) {
+    button.onclick = function () {
+        for (let item of amountButtons) item.classList.remove("active");
+        button.classList.add("active");
+        donationInput.value = button.dataset.amount;
+    };
+}
+donationInput.oninput = function () {
+    for (let button of amountButtons) {
+        button.classList.toggle("active", button.dataset.amount === donationInput.value);
+    }
+};
+document.getElementById("donateBtn").onclick = function () {
+    const amount = Number(donationInput.value);
+    const feedback = document.getElementById("donationFeedback");
+    if (!Number.isInteger(amount) || amount < 500) {
+        feedback.textContent = "Adj meg legalább 500 Ft egész összeget!";
+    } else {
+        feedback.textContent = "Sikeres próba: " + amount + " Ft. Valódi fizetés nem történt.";
+    }
+    feedback.classList.remove("hidden");
+};
