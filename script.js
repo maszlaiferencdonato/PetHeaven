@@ -291,7 +291,6 @@ const rawAnimals = [
     }
 ];
 
-// Állatok adatainak kiegészítése id-val és kor szöveggel
 const animalsData = [];
 for (let i = 0; i < rawAnimals.length; i++) {
     const pet = rawAnimals[i];
@@ -504,7 +503,7 @@ window.addEventListener("DOMContentLoaded", function () {
     const modalAdoptBtn = document.getElementById("modalAdoptBtn");
     const modal = document.getElementById("detailModal");
 
-    // Mobil menü nyitása/zárása
+    
     mobileMenuBtn.addEventListener("click", function () {
         mobileMenu.classList.toggle("hidden");
     });
@@ -555,19 +554,23 @@ window.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-
+   let totalDonations = 53000;
+    const heroDonations = document.getElementById("heroDonations");
     const donateBtn = document.getElementById("donateBtn");
     const donationFeedback = document.getElementById("donationFeedback");
-
     donateBtn.addEventListener("click", function () {
-        const amount = donationInput.value;
-        if (amount === "" || amount <= 0) {
-            donationFeedback.textContent = "Kérjük, adj meg érvényes összeget!";
-        } else {
-            donationFeedback.textContent = "Köszönjük a " + amount + " Ft-os támogatást védenceink nevében!";
-        }
-        donationFeedback.classList.remove("hidden");
-    });
+    const amount = Number(donationInput.value);
+
+    if (amount > 0) {
+        totalDonations = totalDonations + amount;
+        heroDonations.textContent = totalDonations + " Ft";
+        donationFeedback.textContent = "Köszönjük a " + amount + " Ft-os támogatást védenceink nevében!";
+    } else {
+        donationFeedback.textContent = "Kérjük, adj meg érvényes összeget!";
+    }
+
+    donationFeedback.classList.remove("hidden");
+});
 
     renderAnimals();
     fillPetSelect();
